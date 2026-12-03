@@ -6,13 +6,11 @@ multiplyValue(10);
 multiplyValue(10, 5);
 multiplyValue(7, 0);
 
-function processInput(
-  value: string | number | boolean,
-): string | number | boolean {
+function processInput(value: string | number | boolean): string | number {
   if (typeof value === "string") {
     return value.trim().toLowerCase();
   } else if (typeof value === "number") {
-    return value * 2;
+    return value * 10;
   } else {
     return value === true ? "Active" : "Inactive";
   }
@@ -22,7 +20,7 @@ function formatCoordinate(
   coordinate: readonly [number, number, string],
 ): string {
   const [lattitude, longitude, locationName] = coordinate;
-  return "Location: " + locationName + ", " + lattitude + ", " + longitude;
+  return `Location: ${locationName} (${lattitude}, ${longitude})`;
 }
 
 function concatenateArrays<T>(...arrays: T[][]): T[] {
@@ -89,7 +87,7 @@ class Employee {
   }
 
   getDetails(): string {
-    return "Employee: " + this.name + " Base Salary: " + this.baseSalary;
+    return "Employee: " + this.name + ", Base Salary: " + this.baseSalary;
   }
 }
 
@@ -98,7 +96,6 @@ class Manager extends Employee {
 
   constructor(name: string, baseSalary: number, department: string) {
     super(name, baseSalary);
-
     this.department = department;
   }
 
@@ -107,23 +104,14 @@ class Manager extends Employee {
   }
 }
 
-const manager = new Manager("Alice", 50000, "Engineering");
-manager.getDetails();
-manager.getRoleInfo();
-
 async function validateAgeAsync(age: number): Promise<string> {
-  {
-    if (age < 18) {
-      throw new Error("Access Denied: Must be 18 or older");
-    }
-
-    await new Promise((resolve) => {
-      setTimeout(resolve, 1000);
-    });
-    return "Access Granted";
+  if (age < 18) {
+    throw new Error("Access Denied: Age must be 18 or older");
   }
+
+  await new Promise((resolve) => {
+    setTimeout(resolve, 1000);
+  });
+
+  return "Access Granted";
 }
-
-await validateAgeAsync(20);
-
-await validateAgeAsync(15);
