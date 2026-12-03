@@ -106,7 +106,7 @@ class Manager extends Employee {
 
 async function validateAgeAsync(age: number): Promise<string> {
   if (age < 18) {
-    throw new Error("Access Denied: Age must be 18 or older");
+    throw new Error("Access Denied: must be 18 or older");
   }
 
   await new Promise((resolve) => {
